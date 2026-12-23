@@ -3,18 +3,10 @@ local PANEL_ID = PanelId.CardGameBlackjackPlayerGameInfo
 local PHASE_ID = PhaseId.CardGameBlackjackPlayerGameInfo
 CardGameBlackjackPlayerGameInfoCtrl = HL.Class('CardGameBlackjackPlayerGameInfoCtrl', uiCtrl.UICtrl)
 
-
-
-
-
-
-
 CardGameBlackjackPlayerGameInfoCtrl.s_messages = HL.StaticField(HL.Table) << {
     [MessageConst.ON_MULTIPLAYER_PLAY_ROOM_MEMBER_INFO_UPDATE] = '_OnPlayRoomMemberInfoUpdate',
     [MessageConst.ON_MULTIPLAYER_PLAY_ROOM_INFO_CHANGED] = '_OnPlayRoomInfoChanged',
 }
-
-
 
 CardGameBlackjackPlayerGameInfoCtrl.m_arg = HL.Field(HL.Any)
 CardGameBlackjackPlayerGameInfoCtrl.m_hpCellCache = HL.Field(HL.Forward("UIListCache"))
@@ -26,10 +18,6 @@ CardGameBlackjackPlayerGameInfoCtrl.m_clubsPokerCellCache = HL.Field(HL.Forward(
 CardGameBlackjackPlayerGameInfoCtrl.m_heartsPokerCellCache = HL.Field(HL.Forward("UIListCache"))
 
 CardGameBlackjackPlayerGameInfoCtrl.m_isPokerTipsFollowNavi = HL.Field(HL.Boolean) << false
-
-
-
-
 
 CardGameBlackjackPlayerGameInfoCtrl.OnCreate = HL.Override(HL.Any) << function(self, arg)
     self.m_arg = arg
@@ -96,7 +84,6 @@ CardGameBlackjackPlayerGameInfoCtrl._InitUI = HL.Method() << function(self)
     self.view.controllerHintPlaceholder:InitControllerHintPlaceholder({ self.view.inputGroup.groupId })
 end
 
-
 CardGameBlackjackPlayerGameInfoCtrl.GetCurPhaseStateArg = HL.Override().Return(HL.Opt(HL.Any)) << function(self)
     local arg = lume.clone(self.m_arg)
     local view = self.view
@@ -111,7 +98,6 @@ CardGameBlackjackPlayerGameInfoCtrl.GetCurPhaseStateArg = HL.Override().Return(H
     return arg
 end
 
-
 CardGameBlackjackPlayerGameInfoCtrl.OpenPage = HL.Method(HL.Number) << function(self, pageType)
     local view = self.view
     if pageType == CardGameBlackjackUtils.BlackjackPlayerGameInfoPageType.Relic then
@@ -122,8 +108,6 @@ CardGameBlackjackPlayerGameInfoCtrl.OpenPage = HL.Method(HL.Number) << function(
         view.cardDeckTabToggle.isOn = true
     end
 end
-
-
 
 CardGameBlackjackPlayerGameInfoCtrl.RefreshBasicGameInfo = HL.Method(HL.Any) << function(self, gameInfo)
     self:RefreshPlayerBasicInfo(gameInfo.playerBasicInfo)
@@ -142,8 +126,6 @@ CardGameBlackjackPlayerGameInfoCtrl.RefreshPlayerBasicInfo = HL.Method(HL.Any) <
     
     self:_BindPlayerCellHidePokerTips()
 end
-
-
 
 CardGameBlackjackPlayerGameInfoCtrl._BindPlayerCellHidePokerTips = HL.Method() << function(self)
     local playerCellView = self.view.playerMsgNode.multiplayerPlayerCell.view
@@ -171,7 +153,6 @@ CardGameBlackjackPlayerGameInfoCtrl._OnPlayRoomMemberInfoUpdate = HL.Method(HL.T
         self:_RefreshPlayerAIState(playerBasicInfo)
     end
 end
-
 
 CardGameBlackjackPlayerGameInfoCtrl._OnPlayRoomInfoChanged = HL.Method() << function(self)
     self:_RefreshPlayerAIState(self.m_arg.playerBasicInfo)
@@ -206,7 +187,6 @@ CardGameBlackjackPlayerGameInfoCtrl.RefreshGameInfoPointNum = HL.Method(HL.Numbe
     pointNode.stateController:SetState(curNum > maxNum and "IsBust" or "NotBust")
 end
 
-
 CardGameBlackjackPlayerGameInfoCtrl.RefreshGameInfoPointState = HL.Method() << function(self)
     self:RefreshGameInfoPointNum(self.m_arg.curPoint, self.m_arg.maxPoint)
 end
@@ -214,10 +194,8 @@ end
 CardGameBlackjackPlayerGameInfoCtrl.RefreshGameInfoExtraPointNum = HL.Method(HL.Number) << function(self, num)
     local pointNode = self.view.gameInfoNode.pointNode
     pointNode.extraPointNumTxt.text = CardGameUtils.GetNumDeltaText(num)
-    pointNode.stateController:SetState(num <= 0 and "HasExtraPoint" or "NoExtraPoint")
+    pointNode.stateController:SetState(num ~= 0 and "HasExtraPoint" or "NoExtraPoint")
 end
-
-
 
 CardGameBlackjackPlayerGameInfoCtrl.ShowRelicPage = HL.Method() << function(self)
     self.view.mainState:SetState("RelicPage")
@@ -244,9 +222,6 @@ CardGameBlackjackPlayerGameInfoCtrl.RefreshRelicPage = HL.Method(HL.Any) << func
     self:_SetNaviToFirstRelic()
 end
 
-
-
-
 CardGameBlackjackPlayerGameInfoCtrl.SetCanShowHandZonePage = HL.Method(HL.Boolean) << function(self, canShow)
     self.view.handZoneTabToggle.gameObject:SetActive(canShow)
 end
@@ -271,8 +246,6 @@ CardGameBlackjackPlayerGameInfoCtrl.RefreshHandZonePage = HL.Method(HL.Any) << f
     end)
     self:_SetNaviToFirstPokerCell(self.m_handZonePokerCellCache)
 end
-
-
 
 CardGameBlackjackPlayerGameInfoCtrl.ShowCardDeckPage = HL.Method() << function(self)
     self.view.mainState:SetState("CardDeckPage")
@@ -311,8 +284,6 @@ CardGameBlackjackPlayerGameInfoCtrl.RefreshCardDeckPage = HL.Method(HL.Any) << f
     self:_SetNaviToFirstCardDeckPoker()
 end
 
-
-
 CardGameBlackjackPlayerGameInfoCtrl._SetNaviToFirstRelic = HL.Method() << function(self)
     local navi
     if self.m_relicCellCache:GetCount() >= 1 then
@@ -330,7 +301,6 @@ CardGameBlackjackPlayerGameInfoCtrl._SetNaviToFirstPokerCell = HL.Method(HL.Opt(
     end
     self:_SetNaviToSelectable(navi)
 end
-
 
 CardGameBlackjackPlayerGameInfoCtrl._SetNaviToFirstCardDeckPoker = HL.Method() << function(self)
     local suitOrder = { "spades", "diamonds", "clubs", "hearts" }
@@ -352,8 +322,6 @@ CardGameBlackjackPlayerGameInfoCtrl._SetNaviToSelectable = HL.Method(HL.Opt(HL.A
     self:ClearNaviTarget()
 end
 
-
-
 CardGameBlackjackPlayerGameInfoCtrl.ShowCountDown = HL.Method(HL.Boolean) << function(self, isShow)
     self.view.countDownNode.gameObject:SetActive(isShow)
 end
@@ -370,7 +338,6 @@ CardGameBlackjackPlayerGameInfoCtrl.SetCountDown = HL.Method(HL.Number, HL.Numbe
     countDownNode.stateController:SetState(remainTime >= CardGameBlackjackUtils.COUNT_DOWN_WARNING_TIME and "White" or "Red")
 end
 
-
 CardGameBlackjackPlayerGameInfoCtrl.RefreshCountDownState = HL.Method() << function(self)
     local system = LuaSystemManager.cardGameBlackjackSystem
     local stateController = self.view.countDownNode.stateController
@@ -385,9 +352,6 @@ CardGameBlackjackPlayerGameInfoCtrl.RefreshCountDownState = HL.Method() << funct
         self:ShowCountDown(false)
     end
 end
-
-
-
 
 CardGameBlackjackPlayerGameInfoCtrl._BindPokerCell = HL.Method(HL.Any, HL.Any, HL.Boolean) << function(self, cell, pokerInfo, hideRealRank)
     cell.button.onClick:RemoveAllListeners()
@@ -416,6 +380,5 @@ end
 CardGameBlackjackPlayerGameInfoCtrl.HidePokerTips = HL.Method() << function(self)
     self.view.pokerTips:HidePokerTips()
 end
-
 
 HL.Commit(CardGameBlackjackPlayerGameInfoCtrl)
